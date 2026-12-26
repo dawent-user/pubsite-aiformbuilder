@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 · Record Audio & Voice (1280×800)</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background: #0F101A; color: #F8FAFC;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .toolbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 24px;
+      background: #151726; border-bottom: 1px solid #252940;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 12px; }
+    .badge {
+      padding: 4px 10px; border-radius: 6px;
+      background: #1F233A; border: 1px solid #303658;
+      color: #B8C0FF; font-size: 12px; font-weight: 600; letter-spacing: 0.02em;
+    }
+    .title { font-size: 15px; font-weight: 600; color: #F8FAFC; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      appearance: none; border: 1px solid #313759;
+      background: #1C2035; color: #F8FAFC;
+      padding: 8px 14px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    button:hover { background: #262B47; border-color: #495285; }
+    button:active { transform: translateY(1px); }
+    button.primary { background: #5746E3; border-color: #7372FE; color: #FFFFFF; }
+    button.primary:hover { background: #4837CC; }
+    .stage-wrap {
+      padding: 28px 24px 48px;
+      display: flex; justify-content: center; align-items: flex-start;
+    }
+    .stage {
+      width: 100%; max-width: 1280px; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      border: 1px solid #252940; background: #FFFFFF;
+    }
+    #banner-svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-left">
+      <img src="../icon.svg" alt="" width="24" height="24" style="display:block;flex-shrink:0;" />
+      <span class="title">04 · Record Audio & Voice</span>
+      <span class="badge">1280 × 800 px</span>
+    </div>
+    <div class="actions">
+      <button class="primary" onclick="exportPng(1, this)">Download PNG (1280×800)</button>
+      <button onclick="exportPng(2, this)">Download 2× Retina PNG (2560×1600)</button>
+      <button onclick="exportSvg(this)">Download SVG</button>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <div class="stage">
+      <svg id="banner-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" fill="none">
+        <defs>
+          <linearGradient id="b4_bg" x1="0" y1="0" x2="1280" y2="800" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="100%" stop-color="#F2F4FE" />
+          </linearGradient>
+          <radialGradient id="b4_mg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(330 400) scale(380)">
+            <stop offset="0%" stop-color="#7372FE" stop-opacity="0.16" />
+            <stop offset="55%" stop-color="#64AFFF" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="b4_mic" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#64AFFF" />
+            <stop offset="50%" stop-color="#7372FE" />
+            <stop offset="100%" stop-color="#5746E3" />
+          </linearGradient>
+          <linearGradient id="b4_wave" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#5746E3" />
+            <stop offset="60%" stop-color="#7372FE" />
+            <stop offset="100%" stop-color="#64AFFF" />
+          </linearGradient>
+          <pattern id="b4_dots" width="28" height="28" patternUnits="userSpaceOnUse">
+            <circle cx="14" cy="14" r="1.15" fill="#B8C0FF" fill-opacity="0.42" />
+          </pattern>
+          <filter id="b4_cSh" x="-12%" y="-12%" width="128%" height="134%">
+            <feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#1E1B4B" flood-opacity="0.10" />
+          </filter>
+          <filter id="b4_mSh" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#5746E3" flood-opacity="0.34" />
+          </filter>
+        </defs>
+
+        <rect width="1280" height="800" fill="url(#b4_bg)" />
+        <rect width="1280" height="800" fill="url(#b4_dots)" />
+        <rect width="1280" height="800" fill="url(#b4_mg)" />
+
+        <!-- Left Visual Card: Voice Studio (NO logo!) -->
+        <g transform="translate(82 104)" filter="url(#b4_cSh)">
+          <rect x="0" y="0" width="510" height="592" rx="28" fill="#FFFFFF" stroke="#D9DDF5" stroke-width="1.5" />
+          <g transform="translate(36 32)">
+            <circle cx="8" cy="10" r="6" fill="#5746E3" />
+            <text x="24" y="15" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0F172A">Recording</text>
+            <text x="438" y="15" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#5746E3">00:42</text>
+          </g>
+          <line x1="0" y1="78" x2="510" y2="78" stroke="#EEF0FA" stroke-width="1.2" />
+
+          <g transform="translate(255 244)">
+            <circle cx="0" cy="0" r="136" fill="#969DFF" fill-opacity="0.08" stroke="#B8C0FF" stroke-opacity="0.45" stroke-width="1.2" />
+            <circle cx="0" cy="0" r="102" fill="#7372FE" fill-opacity="0.10" stroke="#969DFF" stroke-opacity="0.55" stroke-width="1.2" />
+            <circle cx="0" cy="0" r="72" fill="#64AFFF" fill-opacity="0.12" />
+            <circle cx="0" cy="0" r="56" fill="url(#b4_mic)" filter="url(#b4_mSh)" />
+            <rect x="-11" y="-24" width="22" height="32" rx="11" fill="#FFFFFF" />
+            <path d="M-22 -2 A22 22 0 0 0 22 -2" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" fill="none" />
+            <line x1="0" y1="20" x2="0" y2="32" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" />
+            <line x1="-12" y1="32" x2="12" y2="32" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" />
+          </g>
+
+          <g transform="translate(62 414)" fill="url(#b4_wave)">
+            <rect x="0" y="18" width="7" height="22" rx="3.5" fill-opacity="0.45" />
+            <rect x="16" y="10" width="7" height="38" rx="3.5" fill-opacity="0.7" />
+            <rect x="32" y="20" width="7" height="18" rx="3.5" fill-opacity="0.5" />
+            <rect x="48" y="4" width="7" height="50" rx="3.5" />
+            <rect x="64" y="14" width="7" height="30" rx="3.5" fill-opacity="0.85" />
+            <rect x="80" y="2" width="7" height="54" rx="3.5" />
+            <rect x="96" y="16" width="7" height="26" rx="3.5" fill-opacity="0.8" />
+            <rect x="112" y="8" width="7" height="42" rx="3.5" />
+            <rect x="128" y="0" width="7" height="58" rx="3.5" />
+            <rect x="144" y="12" width="7" height="34" rx="3.5" fill-opacity="0.9" />
+            <rect x="160" y="20" width="7" height="18" rx="3.5" fill-opacity="0.6" />
+            <rect x="176" y="5" width="7" height="48" rx="3.5" />
+            <rect x="192" y="14" width="7" height="30" rx="3.5" fill-opacity="0.85" />
+            <rect x="208" y="8" width="7" height="42" rx="3.5" />
+            <rect x="224" y="18" width="7" height="22" rx="3.5" fill-opacity="0.55" />
+            <rect x="240" y="3" width="7" height="52" rx="3.5" />
+            <rect x="256" y="13" width="7" height="32" rx="3.5" fill-opacity="0.78" />
+            <rect x="272" y="19" width="7" height="20" rx="3.5" fill-opacity="0.55" />
+            <rect x="288" y="9" width="7" height="40" rx="3.5" fill-opacity="0.82" />
+            <rect x="304" y="15" width="7" height="28" rx="3.5" fill-opacity="0.65" />
+            <rect x="320" y="7" width="7" height="44" rx="3.5" fill-opacity="0.75" />
+            <rect x="336" y="17" width="7" height="24" rx="3.5" fill-opacity="0.5" />
+            <rect x="352" y="11" width="7" height="36" rx="3.5" fill-opacity="0.65" />
+            <rect x="368" y="20" width="7" height="18" rx="3.5" fill-opacity="0.4" />
+          </g>
+
+          <g transform="translate(38 502)">
+            <rect x="0" y="0" width="434" height="56" rx="14" fill="#F3F4FF" />
+            <circle cx="29" cy="28" r="16" fill="#5746E3" />
+            <polygon points="25,21 25,35 36,28" fill="#FFFFFF" />
+            <rect x="60" y="25" width="298" height="6" rx="3" fill="#D9DDF5" />
+            <rect x="60" y="25" width="190" height="6" rx="3" fill="url(#b4_wave)" />
+            <circle cx="250" cy="28" r="7.5" fill="#5746E3" stroke="#FFFFFF" stroke-width="2" />
+            <text x="376" y="33" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#3E2FB8">00:42</text>
+          </g>
+        </g>
+
+        <!-- Right Editorial Column + Output Cards -->
+        <g transform="translate(658 148)">
+          <text x="0" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="62" font-weight="800" letter-spacing="-0.03em" fill="#0F172A">Speak It.</text>
+          <text x="0" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="62" font-weight="800" letter-spacing="-0.03em" fill="#5746E3">Build the Form.</text>
+
+          <text x="0" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21.5" font-weight="400" fill="#475569">Record directly in the sidebar and</text>
+          <text x="0" y="214" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21.5" font-weight="400" fill="#475569">turn speech into structured questions.</text>
+
+          <g transform="translate(0 268)">
+            <g filter="url(#b4_cSh)">
+              <rect x="0" y="0" width="540" height="114" rx="18" fill="#FFFFFF" stroke="#E2E5F5" stroke-width="1.3" />
+              <rect x="0" y="0" width="6" height="114" rx="3" fill="#5746E3" />
+              <text x="28" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">1. How satisfied are you with onboarding?</text>
+              <circle cx="36" cy="74" r="7" fill="#FFFFFF" stroke="#5746E3" stroke-width="2" />
+              <circle cx="36" cy="74" r="3.2" fill="#5746E3" />
+              <text x="52" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#334155">Very satisfied</text>
+              <circle cx="198" cy="74" r="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" />
+              <text x="214" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" fill="#64748B">Neutral</text>
+              <circle cx="316" cy="74" r="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" />
+              <text x="332" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" fill="#64748B">Needs work</text>
+            </g>
+
+            <g transform="translate(0 136)" filter="url(#b4_cSh)">
+              <rect x="0" y="0" width="540" height="104" rx="18" fill="#FFFFFF" stroke="#E2E5F5" stroke-width="1.3" />
+              <rect x="0" y="0" width="6" height="104" rx="3" fill="#64AFFF" />
+              <text x="28" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">2. Preferred follow-up date</text>
+              <rect x="28" y="54" width="200" height="34" rx="8" fill="#F6F7FE" stroke="#D9DDF5" stroke-width="1.2" />
+              <text x="44" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#64748B">MM / DD / YYYY</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </main>
+
+  <script>
+    const DOWNLOAD_BASENAME = 'voice-audio-recording';
+
+    function serializeBannerSvg() {
+      const svg = document.getElementById('banner-svg');
+      const clone = svg.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      return new XMLSerializer().serializeToString(clone);
+    }
+
+    function flashButton(btn, label) {
+      const prev = btn.textContent;
+      btn.textContent = label;
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    }
+
+    function exportSvg(btn) {
+      const blob = new Blob([serializeBannerSvg()], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = DOWNLOAD_BASENAME + '.svg';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      if (btn) flashButton(btn, 'SVG Downloaded');
+    }
+
+    function exportPng(scale, btn) {
+      const width = 1280 * scale; const height = 800 * scale;
+      const blob = new Blob([serializeBannerSvg()], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+        URL.revokeObjectURL(url);
+        canvas.toBlob(function (pngBlob) {
+          const pngUrl = URL.createObjectURL(pngBlob);
+          const a = document.createElement('a');
+          a.href = pngUrl;
+          a.download = scale === 2 ? DOWNLOAD_BASENAME + '-2x.png' : DOWNLOAD_BASENAME + '.png';
+          document.body.appendChild(a); a.click(); a.remove();
+          URL.revokeObjectURL(pngUrl);
+          if (btn) flashButton(btn, scale === 2 ? '2× PNG Saved' : 'PNG Saved');
+        }, 'image/png');
+      };
+      img.src = url;
+    }
+  </script>
+</body>
+</html>

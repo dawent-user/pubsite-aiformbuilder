@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>06 · Webpage Extraction (1280×800)</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background: #0F101A; color: #F8FAFC;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .toolbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 24px;
+      background: #151726; border-bottom: 1px solid #252940;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 12px; }
+    .badge {
+      padding: 4px 10px; border-radius: 6px;
+      background: #1F233A; border: 1px solid #303658;
+      color: #B8C0FF; font-size: 12px; font-weight: 600; letter-spacing: 0.02em;
+    }
+    .title { font-size: 15px; font-weight: 600; color: #F8FAFC; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      appearance: none; border: 1px solid #313759;
+      background: #1C2035; color: #F8FAFC;
+      padding: 8px 14px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    button:hover { background: #262B47; border-color: #495285; }
+    button:active { transform: translateY(1px); }
+    button.primary { background: #5746E3; border-color: #7372FE; color: #FFFFFF; }
+    button.primary:hover { background: #4837CC; }
+    .stage-wrap {
+      padding: 28px 24px 48px;
+      display: flex; justify-content: center; align-items: flex-start;
+    }
+    .stage {
+      width: 100%; max-width: 1280px; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      border: 1px solid #252940; background: #FFFFFF;
+    }
+    #banner-svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-left">
+      <img src="../icon.svg" alt="" width="24" height="24" style="display:block;flex-shrink:0;" />
+      <span class="title">06 · Webpage Extraction</span>
+      <span class="badge">1280 × 800 px</span>
+    </div>
+    <div class="actions">
+      <button class="primary" onclick="exportPng(1, this)">Download PNG (1280×800)</button>
+      <button onclick="exportPng(2, this)">Download 2× Retina PNG (2560×1600)</button>
+      <button onclick="exportSvg(this)">Download SVG</button>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <div class="stage">
+      <svg id="banner-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" fill="none">
+        <defs>
+          <linearGradient id="b6_bg" x1="0" y1="0" x2="1280" y2="800" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="100%" stop-color="#F2F4FE" />
+          </linearGradient>
+          <radialGradient id="b6_ga" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(300 220) scale(480 360)">
+            <stop offset="0%" stop-color="#64AFFF" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="b6_gb" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 650) scale(460 320)">
+            <stop offset="0%" stop-color="#7372FE" stop-opacity="0.13" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="b6_btn" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#5746E3" />
+            <stop offset="100%" stop-color="#64AFFF" />
+          </linearGradient>
+          <pattern id="b6_dots" width="28" height="28" patternUnits="userSpaceOnUse">
+            <circle cx="14" cy="14" r="1.15" fill="#B8C0FF" fill-opacity="0.42" />
+          </pattern>
+          <filter id="b6_cSh" x="-12%" y="-12%" width="126%" height="134%">
+            <feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#1E1B4B" flood-opacity="0.10" />
+          </filter>
+        </defs>
+
+        <rect width="1280" height="800" fill="url(#b6_bg)" />
+        <rect width="1280" height="800" fill="url(#b6_dots)" />
+        <rect width="1280" height="800" fill="url(#b6_ga)" />
+        <rect width="1280" height="800" fill="url(#b6_gb)" />
+
+        <g transform="translate(640 108)">
+          <text x="0" y="0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="58" font-weight="800" letter-spacing="-0.03em" fill="#0F172A">
+            Turn Any Link <tspan fill="#5746E3">into Questions.</tspan>
+          </text>
+          <text x="0" y="46" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="400" fill="#475569">
+            Articles, syllabi, or documentation URLs — extracted cleanly.
+          </text>
+        </g>
+
+        <g transform="translate(76 210)">
+          <!-- Left Browser -->
+          <g filter="url(#b6_cSh)">
+            <rect x="0" y="0" width="510" height="512" rx="24" fill="#FFFFFF" stroke="#D9DDF5" stroke-width="1.5" />
+            <path d="M0 24 C0 10.745 10.745 0 24 0 H486 C499.255 0 510 10.745 510 24 V66 H0 V24 Z" fill="#FAFBFD" />
+            <circle cx="28" cy="33" r="5.5" fill="#D9DDF5" />
+            <circle cx="48" cy="33" r="5.5" fill="#B8C0FF" />
+            <circle cx="68" cy="33" r="5.5" fill="#969DFF" />
+            <rect x="92" y="16" width="390" height="34" rx="9" fill="#FFFFFF" stroke="#D9DDF5" stroke-width="1.2" />
+            <circle cx="112" cy="33" r="6" stroke="#5746E3" stroke-width="1.6" fill="none" />
+            <text x="128" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#334155">https://docs.company.com/security-policy</text>
+            <line x1="0" y1="66" x2="510" y2="66" stroke="#E2E5F5" stroke-width="1.2" />
+
+            <g transform="translate(36 102)">
+              <text x="0" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="800" fill="#0F172A">Annual Security Guidelines</text>
+              <rect x="0" y="60" width="438" height="9" rx="4.5" fill="#E2E8F0" />
+              <rect x="0" y="78" width="392" height="9" rx="4.5" fill="#E2E8F0" />
+
+              <rect x="-12" y="110" width="462" height="96" rx="14" fill="#F3F4FF" stroke="#969DFF" stroke-width="1.3" />
+              <rect x="4" y="128" width="174" height="10.5" rx="5.25" fill="#5746E3" />
+              <rect x="4" y="150" width="416" height="8.5" rx="4.25" fill="#64748B" fill-opacity="0.72" />
+              <rect x="4" y="167" width="356" height="8.5" rx="4.25" fill="#64748B" fill-opacity="0.55" />
+              <rect x="4" y="184" width="222" height="8.5" rx="4.25" fill="#94A3B8" fill-opacity="0.6" />
+
+              <rect x="-12" y="226" width="462" height="82" rx="14" fill="#F3F4FF" stroke="#969DFF" stroke-width="1.3" />
+              <rect x="4" y="244" width="198" height="10.5" rx="5.25" fill="#7372FE" />
+              <rect x="4" y="266" width="396" height="8.5" rx="4.25" fill="#64748B" fill-opacity="0.72" />
+              <rect x="4" y="283" width="298" height="8.5" rx="4.25" fill="#94A3B8" fill-opacity="0.6" />
+
+              <rect x="0" y="336" width="420" height="9" rx="4.5" fill="#EEF0FA" />
+              <rect x="0" y="354" width="320" height="9" rx="4.5" fill="#EEF0FA" />
+            </g>
+          </g>
+
+          <!-- Center Arrow -->
+          <g transform="translate(510 230)">
+            <line x1="0" y1="26" x2="108" y2="26" stroke="url(#b6_btn)" stroke-width="3" stroke-linecap="round" />
+            <circle cx="54" cy="26" r="25" fill="#FFFFFF" stroke="#5746E3" stroke-width="2" />
+            <path d="M46 26 H62 M56 20 L62 26 L56 32" stroke="#5746E3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </g>
+
+          <!-- Right Form -->
+          <g transform="translate(618 0)" filter="url(#b6_cSh)">
+            <rect x="0" y="0" width="510" height="512" rx="24" fill="#FFFFFF" stroke="#D9DDF5" stroke-width="1.5" />
+            <path d="M0 24 C0 10.745 10.745 0 24 0 H486 C499.255 0 510 10.745 510 24 V26 H0 V24 Z" fill="url(#b6_btn)" />
+            <text x="34" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="800" fill="#0F172A">Security Check Quiz</text>
+            <text x="34" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="500" fill="#64748B">Clean text extracted from URL</text>
+            <line x1="0" y1="120" x2="510" y2="120" stroke="#EEF0FA" stroke-width="1.2" />
+
+            <g transform="translate(30 144)">
+              <rect x="0" y="0" width="450" height="140" rx="14" fill="#FAFBFD" stroke="#E2E5F5" stroke-width="1.2" />
+              <rect x="0" y="0" width="6" height="140" rx="3" fill="#5746E3" />
+              <text x="24" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F172A">1. Minimum password rotation period?</text>
+              <circle cx="32" cy="70" r="7" fill="#FFFFFF" stroke="#5746E3" stroke-width="2" />
+              <circle cx="32" cy="70" r="3.2" fill="#5746E3" />
+              <text x="50" y="75" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">Every 90 days</text>
+              <circle cx="32" cy="104" r="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" />
+              <text x="50" y="109" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" fill="#64748B">Once every 2 years</text>
+            </g>
+
+            <g transform="translate(30 304)">
+              <rect x="0" y="0" width="450" height="126" rx="14" fill="#FAFBFD" stroke="#E2E5F5" stroke-width="1.2" />
+              <rect x="0" y="0" width="6" height="126" rx="3" fill="#64AFFF" />
+              <text x="24" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F172A">2. Confirm MFA setup</text>
+              <rect x="25" y="58" width="16" height="16" rx="4" fill="#5746E3" />
+              <path d="M29 66 L32 69 L37 63" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="52" y="71" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">Hardware key or authenticator app</text>
+              <rect x="25" y="88" width="16" height="16" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" />
+              <text x="52" y="101" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" fill="#64748B">Backup recovery codes stored</text>
+            </g>
+
+            <text x="255" y="472" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#5746E3">Ads &amp; clutter stripped automatically</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </main>
+
+  <script>
+    const DOWNLOAD_BASENAME = 'webpage-extraction';
+
+    function serializeBannerSvg() {
+      const svg = document.getElementById('banner-svg');
+      const clone = svg.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      return new XMLSerializer().serializeToString(clone);
+    }
+
+    function flashButton(btn, label) {
+      const prev = btn.textContent;
+      btn.textContent = label;
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    }
+
+    function exportSvg(btn) {
+      const blob = new Blob([serializeBannerSvg()], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = DOWNLOAD_BASENAME + '.svg';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      if (btn) flashButton(btn, 'SVG Downloaded');
+    }
+
+    function exportPng(scale, btn) {
+      const width = 1280 * scale; const height = 800 * scale;
+      const blob = new Blob([serializeBannerSvg()], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+        URL.revokeObjectURL(url);
+        canvas.toBlob(function (pngBlob) {
+          const pngUrl = URL.createObjectURL(pngBlob);
+          const a = document.createElement('a');
+          a.href = pngUrl;
+          a.download = scale === 2 ? DOWNLOAD_BASENAME + '-2x.png' : DOWNLOAD_BASENAME + '.png';
+          document.body.appendChild(a); a.click(); a.remove();
+          URL.revokeObjectURL(pngUrl);
+          if (btn) flashButton(btn, scale === 2 ? '2× PNG Saved' : 'PNG Saved');
+        }, 'image/png');
+      };
+      img.src = url;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 · Hero Overview (1280×800)</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background: #0F101A; color: #F8FAFC;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .toolbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 24px;
+      background: #151726; border-bottom: 1px solid #252940;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 12px; }
+    .badge {
+      padding: 4px 10px; border-radius: 6px;
+      background: #1F233A; border: 1px solid #303658;
+      color: #B8C0FF; font-size: 12px; font-weight: 600; letter-spacing: 0.02em;
+    }
+    .title { font-size: 15px; font-weight: 600; color: #F8FAFC; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      appearance: none; border: 1px solid #313759;
+      background: #1C2035; color: #F8FAFC;
+      padding: 8px 14px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    button:hover { background: #262B47; border-color: #495285; }
+    button:active { transform: translateY(1px); }
+    button.primary { background: #5746E3; border-color: #7372FE; color: #FFFFFF; }
+    button.primary:hover { background: #4837CC; }
+    .stage-wrap {
+      padding: 28px 24px 48px;
+      display: flex; justify-content: center; align-items: flex-start;
+    }
+    .stage {
+      width: 100%; max-width: 1280px; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      border: 1px solid #252940; background: #FFFFFF;
+    }
+    #banner-svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-left">
+      <img src="../icon.svg" alt="" width="24" height="24" style="display:block;flex-shrink:0;" />
+      <span class="title">01 · Hero Overview</span>
+      <span class="badge">1280 × 800 px</span>
+    </div>
+    <div class="actions">
+      <button class="primary" onclick="exportPng(1, this)">Download PNG (1280×800)</button>
+      <button onclick="exportPng(2, this)">Download 2× Retina PNG (2560×1600)</button>
+      <button onclick="exportSvg(this)">Download SVG</button>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <div class="stage">
+      <svg id="banner-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" fill="none">
+        <defs>
+          <linearGradient id="b1_bg" x1="0" y1="0" x2="1280" y2="800" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="65%" stop-color="#FFFFFF" />
+            <stop offset="100%" stop-color="#F2F3FE" />
+          </linearGradient>
+          <radialGradient id="b1_vg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1060 150) rotate(135) scale(580 460)">
+            <stop offset="0%" stop-color="#7372FE" stop-opacity="0.16" />
+            <stop offset="55%" stop-color="#969DFF" stop-opacity="0.06" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="b1_sg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 710) rotate(18) scale(480 340)">
+            <stop offset="0%" stop-color="#64AFFF" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="b1_btn" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#5746E3" />
+            <stop offset="100%" stop-color="#7372FE" />
+          </linearGradient>
+          <linearGradient id="b1_bar" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#5746E3" />
+            <stop offset="65%" stop-color="#7372FE" />
+            <stop offset="100%" stop-color="#64AFFF" />
+          </linearGradient>
+          <pattern id="b1_dots" width="28" height="28" patternUnits="userSpaceOnUse">
+            <circle cx="14" cy="14" r="1.15" fill="#B8C0FF" fill-opacity="0.45" />
+          </pattern>
+          <filter id="b1_cSh" x="-12%" y="-10%" width="128%" height="132%">
+            <feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#1E1B4B" flood-opacity="0.10" />
+          </filter>
+          <filter id="b1_sSh" x="-16%" y="-10%" width="136%" height="130%">
+            <feDropShadow dx="-8" dy="18" stdDeviation="22" flood-color="#2E267A" flood-opacity="0.13" />
+          </filter>
+          <filter id="b1_iSh" x="-20%" y="-20%" width="140%" height="150%">
+            <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E1B4B" flood-opacity="0.07" />
+          </filter>
+          <mask id="b1_docs_2_a" maskUnits="userSpaceOnUse" x="32" y="8" width="128" height="176">
+    <path d="M130.334 184H61.6c-8.9435 0-13.4152 0-16.9625-1.404a20 20 0 0 1-11.233-11.234C32 167.815 32 163.343 32 154.4V37.6c0-8.9435 0-13.4152 1.4045-16.9625a20 20 0 0 1 11.233-11.233C48.1848 8 52.6565 8 61.6 8H100l54.793 54.7933v.0001c1.661 1.6609 2.492 2.4914 3.13 3.4305a11.99 11.99 0 0 1 1.862 4.5011c.212 1.1154.212 2.3014.21 4.6735-.035 48.9185-.057 49.4005-.058 78.9675 0 8.966 0 13.45-1.405 16.997a20 20 0 0 1-11.233 11.233C143.752 184 139.279 184 130.334 184" fill="#fff" />
+  </mask>
+  
+          <linearGradient id="b1_docs_2_c" x1="96" y1="59.2839" x2="54.6124" y2="171.338" gradientUnits="userSpaceOnUse">
+      <stop offset=".33" stop-color="#3186FF" />
+      <stop offset="1" stop-color="#A9A8FF" />
+    </linearGradient>
+    
+          <filter id="b1_docs_2_b" x="31" y="8" width="130" height="196" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix" />
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+      <feGaussianBlur stdDeviation="6" result="effect1_foregroundBlur_37242_8762" />
+    </filter>
+  
+          <mask id="b1_drive_3_a" width="168" height="154" x="12" y="18" maskUnits="userSpaceOnUse">
+    <path fill="#fff" d="M63.09 37c14.626-25.333 51.193-25.334 65.819 0l45.033 78c14.626 25.334-3.657 57.001-32.91 57.001H50.967c-29.253 0-47.536-31.667-32.91-57.001Z" />
+  </mask>
+  
+          <linearGradient id="b1_drive_3_b" x1="193.6" x2="103.09" y1="165.6" y2="111.21" gradientUnits="userSpaceOnUse">
+      <stop offset=".09" stop-color="#ffe921" />
+      <stop offset="1" stop-color="#fec700" />
+    </linearGradient>
+    
+          <linearGradient id="b1_drive_3_c" x1="114.4" x2="15.53" y1="181.61" y2="121.8" gradientUnits="userSpaceOnUse">
+      <stop offset=".15" stop-color="#a9a8ff" />
+      <stop offset=".33" stop-color="#6d97ff" />
+      <stop offset=".48" stop-color="#3186ff" />
+    </linearGradient>
+    
+          <linearGradient id="b1_drive_3_d" x1="128.88" x2="28.7" y1="37.88" y2="84.64" gradientUnits="userSpaceOnUse">
+      <stop offset=".55" stop-color="#0ebc5f" />
+      <stop offset=".85" stop-color="#78c9ff" />
+    </linearGradient>
+  
+          <mask id="b1_drive_5_a" width="168" height="154" x="12" y="18" maskUnits="userSpaceOnUse">
+    <path fill="#fff" d="M63.09 37c14.626-25.333 51.193-25.334 65.819 0l45.033 78c14.626 25.334-3.657 57.001-32.91 57.001H50.967c-29.253 0-47.536-31.667-32.91-57.001Z" />
+  </mask>
+  
+          <linearGradient id="b1_drive_5_b" x1="193.6" x2="103.09" y1="165.6" y2="111.21" gradientUnits="userSpaceOnUse">
+      <stop offset=".09" stop-color="#ffe921" />
+      <stop offset="1" stop-color="#fec700" />
+    </linearGradient>
+    
+          <linearGradient id="b1_drive_5_c" x1="114.4" x2="15.53" y1="181.61" y2="121.8" gradientUnits="userSpaceOnUse">
+      <stop offset=".15" stop-color="#a9a8ff" />
+      <stop offset=".33" stop-color="#6d97ff" />
+      <stop offset=".48" stop-color="#3186ff" />
+    </linearGradient>
+    
+          <linearGradient id="b1_drive_5_d" x1="128.88" x2="28.7" y1="37.88" y2="84.64" gradientUnits="userSpaceOnUse">
+      <stop offset=".55" stop-color="#0ebc5f" />
+      <stop offset=".85" stop-color="#78c9ff" />
+    </linearGradient>
+  
+        </defs>
+
+        <rect width="1280" height="800" fill="url(#b1_bg)" />
+        <rect width="1280" height="800" fill="url(#b1_dots)" />
+        <rect width="1280" height="800" fill="url(#b1_vg)" />
+        <rect width="1280" height="800" fill="url(#b1_sg)" />
+
+        <path d="M1200 50 Q1200 68 1218 68 Q1200 68 1200 86 Q1200 68 1182 68 Q1200 68 1200 50 Z" fill="#B8C0FF" fill-opacity="0.55" />
+        <path d="M1226 36 Q1226 42 1232 42 Q1226 42 1226 48 Q1226 42 1220 42 Q1226 42 1226 36 Z" fill="#64AFFF" fill-opacity="0.65" />
+
+        <!-- Left Editorial Column (Pure minimal hero — zero text bloat!) -->
+        <g transform="translate(80 220)">
+          <text x="0" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="68" font-weight="800" letter-spacing="-0.035em" fill="#0F172A">Build Forms</text>
+          <text x="0" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="68" font-weight="800" letter-spacing="-0.035em" fill="#5746E3">in Seconds.</text>
+
+          <text x="0" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#475569">Files, voice, video &amp; links —</text>
+          <text x="0" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#475569">turned into ready forms instantly.</text>
+
+          <line x1="0" y1="286" x2="404" y2="286" stroke="#E2E5F5" stroke-width="1.3" />
+
+          <!-- Icon-only Source Dock (NO text clutter!) -->
+          <g transform="translate(0 318)">
+            <g filter="url(#b1_iSh)">
+              <rect x="0" y="0" width="54" height="54" rx="14" fill="#FFFFFF" stroke="#E2E5F5" stroke-width="1.2" />
+              <g transform="translate(13.99 11.00) scale(0.34556)"><g transform="translate(53.548057 -183.975276) scale(1.4843)">
+    <path fill="#ff2116" d="M-29.632812 123.94727c-3.551967 0-6.44336 2.89347-6.44336 6.44531v49.49804c0 3.55185 2.891393 6.44532 6.44336 6.44532H8.2167969c3.5519661 0 6.4433591-2.89335 6.4433591-6.44532v-40.70117s.101353-1.19181-.416015-2.35156c-.484969-1.08711-1.275391-1.84375-1.275391-1.84375a1.0584391 1.0584391 0 0 0-.0059-.008l-9.3906254-9.21094a1.0584391 1.0584391 0 0 0-.015625-.0156s-.8017392-.76344-1.9902344-1.27344c-1.39939552-.6005-2.8417968-.53711-2.8417968-.53711l.021484-.002z" color="#000" font-family="sans-serif" overflow="visible" paint-order="markers fill stroke" style="line-height:normal;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-align:start;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;text-transform:none;text-orientation:mixed;white-space:normal;shape-padding:0;isolation:auto;mix-blend-mode:normal;solid-color:#000000;solid-opacity:1" />
+    <path fill="#f5f5f5" d="M-29.632812 126.06445h28.3789058a1.0584391 1.0584391 0 0 0 .021484 0s1.13480448.011 1.96484378.36719c.79889772.34282 1.36536982.86176 1.36914062.86524.0000125.00001.00391.004.00391.004l9.3671868 9.18945s.564354.59582.837891 1.20899c.220779.49491.234375 1.40039.234375 1.40039a1.0584391 1.0584391 0 0 0-.002.0449v40.74609c0 2.41592-1.910258 4.32813-4.3261717 4.32813H-29.632812c-2.415914 0-4.326172-1.91209-4.326172-4.32813v-49.49804c0-2.41603 1.910258-4.32813 4.326172-4.32813z" color="#000" font-family="sans-serif" overflow="visible" paint-order="markers fill stroke" style="line-height:normal;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-align:start;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;text-transform:none;text-orientation:mixed;white-space:normal;shape-padding:0;isolation:auto;mix-blend-mode:normal;solid-color:#000000;solid-opacity:1" />
+    <path fill="#ff2116" d="M-23.40766 161.09299c-1.45669-1.45669.11934-3.45839 4.39648-5.58397l2.69124-1.33743 1.04845-2.29399c.57665-1.26169 1.43729-3.32036 1.91254-4.5748l.8641-2.28082-.59546-1.68793c-.73217-2.07547-.99326-5.19438-.52872-6.31588.62923-1.51909 2.69029-1.36323 3.50626.26515.63727 1.27176.57212 3.57488-.18329 6.47946l-.6193 2.38125.5455.92604c.30003.50932 1.1764 1.71867 1.9475 2.68743l1.44924 1.80272 1.8033728-.23533c5.72900399-.74758 7.6912472.523 7.6912472 2.34476 0 2.29921-4.4984914 2.48899-8.2760865-.16423-.8499666-.59698-1.4336605-1.19001-1.4336605-1.19001s-2.3665326.48178-3.531704.79583c-1.202707.32417-1.80274.52719-3.564509 1.12186 0 0-.61814.89767-1.02094 1.55026-1.49858 2.4279-3.24833 4.43998-4.49793 5.1723-1.3991.81993-2.86584.87582-3.60433.13733zm2.28605-.81668c.81883-.50607 2.47616-2.46625 3.62341-4.28553l.46449-.73658-2.11497 1.06339c-3.26655 1.64239-4.76093 3.19033-3.98386 4.12664.43653.52598.95874.48237 2.01093-.16792zm21.21809-5.95578c.80089-.56097.68463-1.69142-.22082-2.1472-.70466-.35471-1.2726074-.42759-3.1031574-.40057-1.1249.0767-2.9337647.3034-3.2403347.37237 0 0 .993716.68678 1.434896.93922.58731.33544 2.0145161.95811 3.0565161 1.27706 1.02785.31461 1.6224.28144 2.0729-.0409zm-8.53152-3.54594c-.4847-.50952-1.30889-1.57296-1.83152-2.3632-.68353-.89643-1.02629-1.52887-1.02629-1.52887s-.4996 1.60694-.90948 2.57394l-1.27876 3.16076-.37075.71695s1.971043-.64627 2.97389-.90822c1.0621668-.27744 3.21787-.70134 3.21787-.70134zm-2.74938-11.02573c.12363-1.0375.1761-2.07346-.15724-2.59587-.9246-1.01077-2.04057-.16787-1.85154 2.23517.0636.8084.26443 2.19033.53292 3.04209l.48817 1.54863.34358-1.16638c.18897-.64151.47882-2.02015.64411-3.06364z" />
+    <path fill="#2c2c2c" d="M-20.930423 167.83862h2.364986q1.133514 0 1.840213.2169.706698.20991 1.189489.9446.482795.72769.482795 1.75625 0 .94459-.391832 1.6233-.391833.67871-1.056548.97958-.65772.30087-2.02913.30087h-.818651v3.72941h-1.581322zm1.581322 1.22447v3.33058h.783664q1.049552 0 1.44838-.39184.405826-.39183.405826-1.27345 0-.65772-.265887-1.06355-.265884-.41282-.587747-.50378-.314866-.098-1.000572-.098zm5.50664-1.22447h2.148082q1.560333 0 2.4909318.55276.9375993.55276 1.4133973 1.6443.482791 1.09153.482791 2.42096 0 1.3994-.4338151 2.49793-.4268149 1.09153-1.3154348 1.76324-.8816233.67172-2.5189212.67172h-2.267031zm1.581326 1.26645v7.018h.657715q1.378411 0 2.001144-.9516.6227329-.95858.6227329-2.5539 0-3.5125-2.6238769-3.5125zm6.4722254-1.26645h5.30372941v1.26645H-4.2075842v2.85478h2.9807225v1.26646h-2.9807225v4.16322h-1.5813254z" font-family="Franklin Gothic Medium Cond" letter-spacing="0" style="line-height:125%;-inkscape-font-specification:'Franklin Gothic Medium Cond'" word-spacing="4.26000023" />
+  </g>
+</g>
+            </g>
+            <g transform="translate(70 0)" filter="url(#b1_iSh)">
+              <rect x="0" y="0" width="54" height="54" rx="14" fill="#FFFFFF" stroke="#E2E5F5" stroke-width="1.2" />
+              <g transform="translate(16.09 12.00) scale(0.02727)"><g mask="url(#b1_docs_2_a)" transform="matrix(6.2502276,0,0,6.2502276,-200.00728,-50.001821)">
+    <path d="M159.94 184H31.9999V8h68l59.9991 60z" fill="#3186ff" />
+    <g filter="url(#b1_docs_2_b)">
+      <path d="M43 192h106V20H43Z" fill="url(#b1_docs_2_c)" />
+    </g>
+  </g>
+  <path d="M768.7468 343.7319c-15.6631-11.7554-35.1263-18.72-56.2208-18.72H505.0183c-44.1829 0-80.003-35.8189-80.003-80.0017V0Z" fill="#76bbff" />
+  <rect x="200.0135" y="662.5241" width="400.0146" height="75.0027" rx="37.5014" fill="#ffffff" />
+  <rect x="200.0135" y="843.7807" width="300.0109" height="75.0027" rx="37.5014" fill="#ffffff" />
+  </g>
+            </g>
+            <g transform="translate(140 0)" filter="url(#b1_iSh)">
+              <rect x="0" y="0" width="54" height="54" rx="14" fill="#FFFFFF" stroke="#E2E5F5" stroke-width="1.2" />
+              <g transform="translate(12.00 13.10) scale(0.03750)"><g mask="url(#b1_drive_3_a)" transform="matrix(4.8140532,0,0,4.8140532,-62.146701,-86.652356)">
+    <path fill="url(#b1_drive_3_b)" d="M206.905 172.02h-91.888l-19.015-32.934 45.944-79.578Z" />
+    <path fill="url(#b1_drive_3_c)" d="M-14.919 172.006 50.04 59.494v.002L31.032 92.422h38.02L115 172.004l-129.918.001Z" />
+    <path fill="url(#b1_drive_3_d)" d="M96.007-20.085 141.954 59.5l-19.011 32.928H31.048Z" />
+  </g>
+  </g>
+            </g>
+            <g transform="translate(210 0)" filter="url(#b1_iSh)">
+              <rect x="0" y="0" width="54" height="54" rx="14" fill="#FFFFFF" stroke="#E2E5F5" stroke-width="1.2" />
+              <g transform="translate(11.00 15.97) scale(0.10216)"><g id="b1_youtube_4_layer1" transform="translate(-54.079375,-5.2758072)"><path d="m 210.53177,221.29866 c 0,0 98.12514,0 122.46443,-6.48069 13.70449,-3.6724 24.01093,-14.2575 27.62825,-27.32688 6.68807,-23.97854 6.68807,-74.41988 6.68807,-74.41988 0,0 0,-50.117297 -6.68807,-73.879819 C 357.00713,25.79798 346.70069,15.42887 332.9962,11.864515 308.65691,5.2758072 210.53177,5.2758072 210.53177,5.2758072 c 0,0 -97.9062,0 -122.135976,6.5887078 -13.485335,3.564355 -24.010529,13.933465 -27.847831,27.326876 -6.468588,23.762522 -6.468588,73.879819 -6.468588,73.879819 0,0 0,50.44134 6.468588,74.41988 3.837302,13.06938 14.362496,23.65448 27.847831,27.32688 24.229776,6.48069 122.135976,6.48069 122.135976,6.48069 z" fill="#ff0033" id="b1_youtube_4_path1412" style="stroke-width:0.0208149" clip-path="none" /><path d="M 259.30109,113.28723 178.29251,67.382379 v 91.809711 z" fill="#ffffff" id="b1_youtube_4_path1414" style="stroke-width:0.0208149" clip-path="none" /></g></g>
+            </g>
+            <g transform="translate(280 0)" filter="url(#b1_iSh)">
+              <rect x="0" y="0" width="54" height="54" rx="14" fill="#FFFFFF" stroke="#E2E5F5" stroke-width="1.2" />
+              <rect x="22" y="14" width="10" height="16" rx="5" fill="#5746E3" />
+              <path d="M17 26 A10 10 0 0 0 37 26 M27 36 V40 M22 40 H32" stroke="#5746E3" stroke-width="2.1" stroke-linecap="round" fill="none" />
+            </g>
+            <g transform="translate(350 0)" filter="url(#b1_iSh)">
+              <rect x="0" y="0" width="54" height="54" rx="14" fill="#FFFFFF" stroke="#E2E5F5" stroke-width="1.2" />
+              <circle cx="27" cy="27" r="12" stroke="#64AFFF" stroke-width="2.1" fill="none" />
+              <path d="M15 27 H39 M27 15 A16 16 0 0 1 27 39 M27 15 A16 16 0 0 0 27 39" stroke="#64AFFF" stroke-width="1.8" fill="none" />
+            </g>
+          </g>
+        </g>
+
+        <!-- Right Visual Composition: Larger Google Forms Editor + Minimal Sidebar -->
+        <g transform="translate(534 78)">
+          <g filter="url(#b1_cSh)">
+            <rect x="0" y="0" width="468" height="644" rx="20" fill="#FFFFFF" stroke="#E2E5F5" stroke-width="1.5" />
+            <path d="M0 20 C0 8.954 8.954 0 20 0 H448 C459.046 0 468 8.954 468 20 V24 H0 V20 Z" fill="url(#b1_bar)" />
+            <rect x="30" y="46" width="196" height="13" rx="6.5" fill="#0F172A" fill-opacity="0.86" />
+            <rect x="30" y="70" width="254" height="8.5" rx="4.25" fill="#94A3B8" fill-opacity="0.55" />
+            <line x1="0" y1="98" x2="468" y2="98" stroke="#EEF0FA" stroke-width="1.2" />
+
+            <!-- Q1 -->
+            <g transform="translate(26 122)">
+              <rect x="0" y="0" width="344" height="162" rx="13" fill="#FFFFFF" stroke="#E2E5F5" stroke-width="1.2" />
+              <rect x="0" y="0" width="5" height="162" rx="2.5" fill="#5746E3" />
+              <text x="22" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">1. Primary source for this quarter?</text>
+              <circle cx="30" cy="68" r="7.5" fill="#FFFFFF" stroke="#5746E3" stroke-width="2.2" />
+              <circle cx="30" cy="68" r="3.6" fill="#5746E3" />
+              <rect x="48" y="63" width="144" height="9.5" rx="4.75" fill="#334155" />
+              <circle cx="30" cy="99" r="7.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8" />
+              <rect x="48" y="94" width="114" height="9.5" rx="4.75" fill="#94A3B8" />
+              <circle cx="30" cy="130" r="7.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8" />
+              <rect x="48" y="125" width="166" height="9.5" rx="4.75" fill="#CBD5E1" />
+            </g>
+
+            <!-- Q2 -->
+            <g transform="translate(26 304)">
+              <rect x="0" y="0" width="344" height="148" rx="13" fill="#FFFFFF" stroke="#E2E5F5" stroke-width="1.2" />
+              <text x="22" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">2. Select key takeaways</text>
+              <rect x="23" y="58" width="15" height="15" rx="4" fill="#5746E3" />
+              <path d="M26.5 65.5 L29.5 68.5 L34.5 62.5" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="48" y="61" width="160" height="9.5" rx="4.75" fill="#334155" />
+              <rect x="23" y="88" width="15" height="15" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8" />
+              <rect x="48" y="91" width="124" height="9.5" rx="4.75" fill="#94A3B8" />
+              <rect x="23" y="118" width="15" height="15" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8" />
+              <rect x="48" y="121" width="146" height="9.5" rx="4.75" fill="#CBD5E1" />
+            </g>
+
+            <!-- Q3 -->
+            <g transform="translate(26 472)">
+              <rect x="0" y="0" width="344" height="134" rx="13" fill="#FFFFFF" stroke="#E2E5F5" stroke-width="1.2" />
+              <text x="22" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">3. Summary notes</text>
+              <line x1="22" y1="74" x2="304" y2="74" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 3" />
+              <line x1="22" y1="100" x2="232" y2="100" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4 3" />
+            </g>
+          </g>
+
+          <!-- Floating Clean Sidebar (NO AI Form Builder logo/title!) -->
+          <g transform="translate(382 54)" filter="url(#b1_sSh)">
+            <rect x="0" y="0" width="298" height="536" rx="20" fill="#FFFFFF" stroke="#D9DDF5" stroke-width="1.5" />
+            <g transform="translate(22 24)">
+              <text x="0" y="14" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.1em" fill="#64748B">INPUT SOURCE</text>
+              <text x="242" y="15" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="500" fill="#94A3B8">×</text>
+            </g>
+            <line x1="0" y1="54" x2="298" y2="54" stroke="#EEF0FA" stroke-width="1.2" />
+
+            <!-- Input Source Tiles with real icons -->
+            <g transform="translate(22 76)">
+              <!-- Upload -->
+              <rect x="0" y="0" width="122" height="66" rx="11" fill="#F3F4FF" stroke="#5746E3" stroke-width="1.8" />
+              <path d="M26 39 V25 M26 25 L20 31 M26 25 L32 31 M18 43 H34" stroke="#5746E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="46" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#3E2FB8">Upload</text>
+
+              <!-- Drive -->
+              <rect x="132" y="0" width="122" height="66" rx="11" fill="#FAFAFE" stroke="#E2E5F5" stroke-width="1.2" />
+              <g transform="translate(150 22)"><g transform="translate(0.00 0.81) scale(0.02750)"><g mask="url(#b1_drive_5_a)" transform="matrix(4.8140532,0,0,4.8140532,-62.146701,-86.652356)">
+    <path fill="url(#b1_drive_5_b)" d="M206.905 172.02h-91.888l-19.015-32.934 45.944-79.578Z" />
+    <path fill="url(#b1_drive_5_c)" d="M-14.919 172.006 50.04 59.494v.002L31.032 92.422h38.02L115 172.004l-129.918.001Z" />
+    <path fill="url(#b1_drive_5_d)" d="M96.007-20.085 141.954 59.5l-19.011 32.928H31.048Z" />
+  </g>
+  </g></g>
+              <text x="182" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#334155">Drive</text>
+
+              <!-- Audio -->
+              <rect x="0" y="78" width="80" height="64" rx="11" fill="#FAFAFE" stroke="#E2E5F5" stroke-width="1.2" />
+              <rect x="35" y="92" width="10" height="15" rx="5" fill="#5746E3" />
+              <path d="M31 103 A9 9 0 0 0 49 103 M40 112 V116" stroke="#5746E3" stroke-width="1.7" stroke-linecap="round" fill="none" />
+              <text x="40" y="132" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#334155">Audio</text>
+
+              <!-- YouTube -->
+              <rect x="87" y="78" width="80" height="64" rx="11" fill="#FAFAFE" stroke="#E2E5F5" stroke-width="1.2" />
+              <g transform="translate(115 95)"><g transform="translate(0.00 0.72) scale(0.07662)"><g id="b1_youtube_6_layer1" transform="translate(-54.079375,-5.2758072)"><path d="m 210.53177,221.29866 c 0,0 98.12514,0 122.46443,-6.48069 13.70449,-3.6724 24.01093,-14.2575 27.62825,-27.32688 6.68807,-23.97854 6.68807,-74.41988 6.68807,-74.41988 0,0 0,-50.117297 -6.68807,-73.879819 C 357.00713,25.79798 346.70069,15.42887 332.9962,11.864515 308.65691,5.2758072 210.53177,5.2758072 210.53177,5.2758072 c 0,0 -97.9062,0 -122.135976,6.5887078 -13.485335,3.564355 -24.010529,13.933465 -27.847831,27.326876 -6.468588,23.762522 -6.468588,73.879819 -6.468588,73.879819 0,0 0,50.44134 6.468588,74.41988 3.837302,13.06938 14.362496,23.65448 27.847831,27.32688 24.229776,6.48069 122.135976,6.48069 122.135976,6.48069 z" fill="#ff0033" id="b1_youtube_6_path1412" style="stroke-width:0.0208149" clip-path="none" /><path d="M 259.30109,113.28723 178.29251,67.382379 v 91.809711 z" fill="#ffffff" id="b1_youtube_6_path1414" style="stroke-width:0.0208149" clip-path="none" /></g></g></g>
+              <text x="127" y="132" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#334155">Video</text>
+
+              <!-- Web -->
+              <rect x="174" y="78" width="80" height="64" rx="11" fill="#FAFAFE" stroke="#E2E5F5" stroke-width="1.2" />
+              <circle cx="214" cy="104" r="9.5" stroke="#64AFFF" stroke-width="1.8" fill="none" />
+              <path d="M204.5 104 H223.5 M214 94.5 A13 13 0 0 1 214 113.5 M214 94.5 A13 13 0 0 0 214 113.5" stroke="#64AFFF" stroke-width="1.4" fill="none" />
+              <text x="214" y="132" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#334155">Web</text>
+            </g>
+
+            <!-- Text Prompt Skeleton -->
+            <g transform="translate(22 238)">
+              <rect x="0" y="0" width="254" height="92" rx="12" fill="#FAFAFE" stroke="#E2E5F5" stroke-width="1.2" />
+              <rect x="16" y="20" width="166" height="8.5" rx="4.25" fill="#94A3B8" fill-opacity="0.7" />
+              <rect x="16" y="38" width="214" height="8.5" rx="4.25" fill="#CBD5E1" />
+              <rect x="16" y="56" width="142" height="8.5" rx="4.25" fill="#CBD5E1" />
+            </g>
+
+            <!-- Quiz Toggle -->
+            <g transform="translate(22 350)">
+              <text x="0" y="17" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">Make this a Quiz</text>
+              <rect x="208" y="0" width="46" height="26" rx="13" fill="#5746E3" />
+              <circle cx="241" cy="13" r="9.5" fill="#FFFFFF" />
+            </g>
+
+            <!-- Placement Switch -->
+            <g transform="translate(22 396)">
+              <rect x="0" y="0" width="254" height="38" rx="10" fill="#F3F4FF" />
+              <rect x="3" y="3" width="123" height="32" rx="8" fill="#FFFFFF" />
+              <text x="64" y="23" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#5746E3">Replace</text>
+              <text x="190" y="23" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#64748B">Add to End</text>
+            </g>
+
+            <!-- CTA -->
+            <g transform="translate(22 456)">
+              <rect x="0" y="0" width="254" height="54" rx="13" fill="url(#b1_btn)" />
+              <path d="M68 20 Q68 27 75 27 Q68 27 68 34 Q68 27 61 27 Q68 27 68 20 Z" fill="#FFFFFF" />
+              <text x="85" y="32" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Generate Form</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </main>
+
+  <script>
+    const DOWNLOAD_BASENAME = 'hero-overview';
+
+    function serializeBannerSvg() {
+      const svg = document.getElementById('banner-svg');
+      const clone = svg.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      return new XMLSerializer().serializeToString(clone);
+    }
+
+    function flashButton(btn, label) {
+      const prev = btn.textContent;
+      btn.textContent = label;
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    }
+
+    function exportSvg(btn) {
+      const blob = new Blob([serializeBannerSvg()], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = DOWNLOAD_BASENAME + '.svg';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      if (btn) flashButton(btn, 'SVG Downloaded');
+    }
+
+    function exportPng(scale, btn) {
+      const width = 1280 * scale; const height = 800 * scale;
+      const blob = new Blob([serializeBannerSvg()], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+        URL.revokeObjectURL(url);
+        canvas.toBlob(function (pngBlob) {
+          const pngUrl = URL.createObjectURL(pngBlob);
+          const a = document.createElement('a');
+          a.href = pngUrl;
+          a.download = scale === 2 ? DOWNLOAD_BASENAME + '-2x.png' : DOWNLOAD_BASENAME + '.png';
+          document.body.appendChild(a); a.click(); a.remove();
+          URL.revokeObjectURL(pngUrl);
+          if (btn) flashButton(btn, scale === 2 ? '2× PNG Saved' : 'PNG Saved');
+        }, 'image/png');
+      };
+      img.src = url;
+    }
+  </script>
+</body>
+</html>

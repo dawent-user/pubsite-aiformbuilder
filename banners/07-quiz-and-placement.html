@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>07 · Quiz Mode & Placement (1280×800)</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background: #0F101A; color: #F8FAFC;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .toolbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 24px;
+      background: #151726; border-bottom: 1px solid #252940;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 12px; }
+    .badge {
+      padding: 4px 10px; border-radius: 6px;
+      background: #1F233A; border: 1px solid #303658;
+      color: #B8C0FF; font-size: 12px; font-weight: 600; letter-spacing: 0.02em;
+    }
+    .title { font-size: 15px; font-weight: 600; color: #F8FAFC; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      appearance: none; border: 1px solid #313759;
+      background: #1C2035; color: #F8FAFC;
+      padding: 8px 14px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    button:hover { background: #262B47; border-color: #495285; }
+    button:active { transform: translateY(1px); }
+    button.primary { background: #5746E3; border-color: #7372FE; color: #FFFFFF; }
+    button.primary:hover { background: #4837CC; }
+    .stage-wrap {
+      padding: 28px 24px 48px;
+      display: flex; justify-content: center; align-items: flex-start;
+    }
+    .stage {
+      width: 100%; max-width: 1280px; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      border: 1px solid #252940; background: #FFFFFF;
+    }
+    #banner-svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-left">
+      <img src="../icon.svg" alt="" width="24" height="24" style="display:block;flex-shrink:0;" />
+      <span class="title">07 · Quiz Mode & Placement</span>
+      <span class="badge">1280 × 800 px</span>
+    </div>
+    <div class="actions">
+      <button class="primary" onclick="exportPng(1, this)">Download PNG (1280×800)</button>
+      <button onclick="exportPng(2, this)">Download 2× Retina PNG (2560×1600)</button>
+      <button onclick="exportSvg(this)">Download SVG</button>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <div class="stage">
+      <svg id="banner-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" fill="none">
+        <defs>
+          <linearGradient id="b7_bg" x1="0" y1="0" x2="1280" y2="800" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="100%" stop-color="#F2F4FE" />
+          </linearGradient>
+          <radialGradient id="b7_ga" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(260 660) scale(500 320)">
+            <stop offset="0%" stop-color="#7372FE" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="b7_gb" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1040 160) scale(460 320)">
+            <stop offset="0%" stop-color="#64AFFF" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="b7_bar" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#5746E3" />
+            <stop offset="100%" stop-color="#7372FE" />
+          </linearGradient>
+          <pattern id="b7_dots" width="28" height="28" patternUnits="userSpaceOnUse">
+            <circle cx="14" cy="14" r="1.15" fill="#B8C0FF" fill-opacity="0.42" />
+          </pattern>
+          <filter id="b7_cSh" x="-10%" y="-10%" width="124%" height="132%">
+            <feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#1E1B4B" flood-opacity="0.09" />
+          </filter>
+        </defs>
+
+        <rect width="1280" height="800" fill="url(#b7_bg)" />
+        <rect width="1280" height="800" fill="url(#b7_dots)" />
+        <rect width="1280" height="800" fill="url(#b7_ga)" />
+        <rect width="1280" height="800" fill="url(#b7_gb)" />
+
+        <g transform="translate(640 108)">
+          <text x="0" y="0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="58" font-weight="800" letter-spacing="-0.03em" fill="#0F172A">
+            Total Control Over <tspan fill="#5746E3">Every Form.</tspan>
+          </text>
+          <text x="0" y="46" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="400" fill="#475569">
+            Score questions automatically and replace or append anytime.
+          </text>
+        </g>
+
+        <g transform="translate(76 210)">
+          <!-- Left: Quiz Mode -->
+          <g filter="url(#b7_cSh)">
+            <rect x="0" y="0" width="548" height="512" rx="24" fill="#FFFFFF" stroke="#D9DDF5" stroke-width="1.5" />
+            <path d="M0 24 C0 10.745 10.745 0 24 0 H524 C537.255 0 548 10.745 548 24 V26 H0 V24 Z" fill="url(#b7_bar)" />
+
+            <text x="38" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="26" font-weight="800" fill="#0F172A">Quiz Mode &amp; Points</text>
+            <text x="38" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#64748B">Auto-grade with custom points per question.</text>
+
+            <g transform="translate(38 136)">
+              <rect x="0" y="0" width="472" height="64" rx="15" fill="#F3F4FF" stroke="#D9DDF5" stroke-width="1.2" />
+              <text x="24" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#1E293B">Make this a Quiz</text>
+              <rect x="396" y="18" width="54" height="28" rx="14" fill="#5746E3" />
+              <circle cx="436" cy="32" r="10.5" fill="#FFFFFF" />
+            </g>
+
+            <g transform="translate(38 220)">
+              <text x="0" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#475569">Points per question</text>
+              <g transform="translate(278 0)">
+                <rect x="0" y="0" width="42" height="36" rx="9" fill="#FAFBFD" stroke="#E2E5F5" stroke-width="1.2" />
+                <text x="21" y="23" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#64748B">1</text>
+                <rect x="50" y="0" width="42" height="36" rx="9" fill="#FAFBFD" stroke="#E2E5F5" stroke-width="1.2" />
+                <text x="71" y="23" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#64748B">5</text>
+                <rect x="100" y="0" width="48" height="36" rx="9" fill="#5746E3" />
+                <text x="124" y="23" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF">10</text>
+                <rect x="156" y="0" width="38" height="36" rx="9" fill="#FAFBFD" stroke="#E2E5F5" stroke-width="1.2" />
+                <text x="175" y="24" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#64748B">+</text>
+              </g>
+            </g>
+
+            <g transform="translate(38 282)">
+              <rect x="0" y="0" width="472" height="190" rx="16" fill="#FAFBFD" stroke="#D9DDF5" stroke-width="1.4" />
+              <text x="26" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">1. Speed of light in vacuum?</text>
+              <text x="446" y="40" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="800" fill="#5746E3">10 pts</text>
+
+              <rect x="26" y="64" width="420" height="48" rx="11" fill="#EEF0FF" stroke="#5746E3" stroke-width="1.6" />
+              <circle cx="48" cy="88" r="8.5" fill="#5746E3" />
+              <path d="M44.5 88 L47 90.5 L51.5 85.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="68" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#3E2FB8">299,792 km/s (Correct answer)</text>
+
+              <circle cx="48" cy="144" r="8.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8" />
+              <text x="68" y="149" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#64748B">150,000 km/s</text>
+            </g>
+          </g>
+
+          <!-- Right: Smart Placement -->
+          <g transform="translate(580 0)" filter="url(#b7_cSh)">
+            <rect x="0" y="0" width="548" height="512" rx="24" fill="#FFFFFF" stroke="#D9DDF5" stroke-width="1.5" />
+            <path d="M0 24 C0 10.745 10.745 0 24 0 H524 C537.255 0 548 10.745 548 24 V26 H0 V24 Z" fill="#64AFFF" />
+
+            <text x="38" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="26" font-weight="800" fill="#0F172A">Smart Placement</text>
+            <text x="38" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#64748B">Start fresh or append to an existing form.</text>
+
+            <g transform="translate(38 136)">
+              <rect x="0" y="0" width="226" height="336" rx="18" fill="#F6F7FE" stroke="#5746E3" stroke-width="1.8" />
+              <text x="22" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="800" fill="#3E2FB8">Replace Existing</text>
+              <text x="22" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" fill="#64748B">Clean fresh draft</text>
+
+              <g transform="translate(22 92)">
+                <rect x="0" y="0" width="182" height="60" rx="11" fill="#FFFFFF" stroke="#5746E3" stroke-width="1.4" />
+                <rect x="16" y="18" width="106" height="8.5" rx="4.25" fill="#5746E3" />
+                <rect x="16" y="36" width="144" height="6.5" rx="3.25" fill="#B8C0FF" />
+
+                <rect x="0" y="76" width="182" height="60" rx="11" fill="#FFFFFF" stroke="#5746E3" stroke-width="1.4" />
+                <rect x="16" y="94" width="92" height="8.5" rx="4.25" fill="#5746E3" />
+                <rect x="16" y="112" width="132" height="6.5" rx="3.25" fill="#B8C0FF" />
+
+                <rect x="0" y="152" width="182" height="60" rx="11" fill="#FFFFFF" stroke="#7372FE" stroke-width="1.4" />
+                <rect x="16" y="170" width="118" height="8.5" rx="4.25" fill="#7372FE" />
+                <rect x="16" y="188" width="128" height="6.5" rx="3.25" fill="#B8C0FF" />
+              </g>
+            </g>
+
+            <g transform="translate(284 136)">
+              <rect x="0" y="0" width="226" height="336" rx="18" fill="#FAFBFD" stroke="#D9DDF5" stroke-width="1.4" />
+              <text x="22" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="800" fill="#0F172A">Add to the End</text>
+              <text x="22" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" fill="#64748B">Keep existing items</text>
+
+              <g transform="translate(22 92)">
+                <rect x="0" y="0" width="182" height="54" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+                <rect x="16" y="16" width="94" height="7.5" rx="3.75" fill="#94A3B8" />
+                <rect x="16" y="32" width="132" height="6" rx="3" fill="#CBD5E1" />
+
+                <rect x="0" y="68" width="182" height="54" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+                <rect x="16" y="84" width="110" height="7.5" rx="3.75" fill="#94A3B8" />
+                <rect x="16" y="100" width="120" height="6" rx="3" fill="#CBD5E1" />
+
+                <line x1="0" y1="138" x2="182" y2="138" stroke="#64AFFF" stroke-width="1.8" stroke-dasharray="4 3" />
+
+                <rect x="0" y="152" width="182" height="60" rx="11" fill="#EEF0FF" stroke="#5746E3" stroke-width="1.5" />
+                <rect x="16" y="170" width="108" height="8.5" rx="4.25" fill="#5746E3" />
+                <rect x="16" y="188" width="140" height="6.5" rx="3.25" fill="#969DFF" />
+                <text x="166" y="187" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="800" fill="#5746E3">+</text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </main>
+
+  <script>
+    const DOWNLOAD_BASENAME = 'quiz-and-placement';
+
+    function serializeBannerSvg() {
+      const svg = document.getElementById('banner-svg');
+      const clone = svg.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      return new XMLSerializer().serializeToString(clone);
+    }
+
+    function flashButton(btn, label) {
+      const prev = btn.textContent;
+      btn.textContent = label;
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    }
+
+    function exportSvg(btn) {
+      const blob = new Blob([serializeBannerSvg()], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = DOWNLOAD_BASENAME + '.svg';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      if (btn) flashButton(btn, 'SVG Downloaded');
+    }
+
+    function exportPng(scale, btn) {
+      const width = 1280 * scale; const height = 800 * scale;
+      const blob = new Blob([serializeBannerSvg()], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+        URL.revokeObjectURL(url);
+        canvas.toBlob(function (pngBlob) {
+          const pngUrl = URL.createObjectURL(pngBlob);
+          const a = document.createElement('a');
+          a.href = pngUrl;
+          a.download = scale === 2 ? DOWNLOAD_BASENAME + '-2x.png' : DOWNLOAD_BASENAME + '.png';
+          document.body.appendChild(a); a.click(); a.remove();
+          URL.revokeObjectURL(pngUrl);
+          if (btn) flashButton(btn, scale === 2 ? '2× PNG Saved' : 'PNG Saved');
+        }, 'image/png');
+      };
+      img.src = url;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="topBarClip">
+      <rect x="35" y="13" width="78" height="18" rx="9" />
+    </clipPath>
+    <clipPath id="topDotClip">
+      <circle cx="18" cy="22" r="9" />
+    </clipPath>
+    <filter id="skyGlow" x="-40%" y="-60%" width="180%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+    <filter id="dotGlow" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4" />
+    </filter>
+    <linearGradient id="sparkleGrad" x1="73" y1="69" x2="117" y2="113" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#64afff" />
+      <stop offset="48%" stop-color="#7372fe" />
+      <stop offset="100%" stop-color="#5746e3" />
+    </linearGradient>
+    <linearGradient id="row2Grad" x1="9" y1="49" x2="113" y2="49" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5746e3" />
+      <stop offset="100%" stop-color="#6458f0" />
+    </linearGradient>
+    <linearGradient id="row3Grad" x1="35" y1="76" x2="77" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#969dff" />
+      <stop offset="100%" stop-color="#8488ff" />
+    </linearGradient>
+  </defs>
+
+  <!-- Row 1: Vibrant violet dot + pill bar with signature sky-blue glow & white header mark -->
+  <g clip-path="url(#topDotClip)">
+    <circle cx="18" cy="22" r="9" fill="#7372fe" />
+    <g filter="url(#dotGlow)">
+      <circle cx="23" cy="26" r="7" fill="#64afff" opacity="0.65" />
+    </g>
+  </g>
+  <circle cx="18" cy="22" r="4" fill="#ffffff" />
+
+  <g clip-path="url(#topBarClip)">
+    <rect x="35" y="13" width="78" height="18" rx="9" fill="#7372fe" />
+    <g filter="url(#skyGlow)">
+      <circle cx="47" cy="26" r="22" fill="#64afff" />
+    </g>
+  </g>
+  <path stroke="#ffffff" stroke-width="4" stroke-linecap="round" d="M48 22h51" />
+
+  <!-- Row 2: Primary royal indigo dot + full pill bar -->
+  <circle cx="18" cy="49" r="9" fill="#5746e3" />
+  <rect x="35" y="40" width="78" height="18" rx="9" fill="url(#row2Grad)" />
+
+  <!-- Row 3: Soft periwinkle dot + tapered pill bar -->
+  <circle cx="18" cy="76" r="9" fill="#969dff" />
+  <rect x="35" y="67" width="42" height="18" rx="9" fill="url(#row3Grad)" />
+
+  <!-- Row 4: Pale lavender dot + short pill bar -->
+  <circle cx="18" cy="103" r="9" fill="#b8c0ff" />
+  <rect x="35" y="94" width="32" height="18" rx="9" fill="#b8c0ff" />
+
+  <!-- Primary 4-point AI sparkle -->
+  <path
+    d="M95 67 Q95 91 119 91 Q95 91 95 115 Q95 91 71 91 Q95 91 95 67 Z"
+    fill="url(#sparkleGrad)"
+  />
+
+  <!-- Companion sky-blue twinkle -->
+  <path
+    d="M113.5 64.5 Q113.5 70 119 70 Q113.5 70 113.5 75.5 Q113.5 70 108 70 Q113.5 70 113.5 64.5 Z"
+    fill="#64afff"
+  />
+</svg>
